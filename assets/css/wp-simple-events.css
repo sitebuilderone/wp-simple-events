@@ -1,0 +1,251 @@
+.wse-events-page,
+.wse-single-event,
+.wse-location-page {
+    width: min(1120px, calc(100% - 32px));
+    margin: 48px auto;
+}
+
+.wse-page-header,
+.wse-location-header,
+.wse-event-hero {
+    margin-bottom: 36px;
+}
+
+.wse-page-header h1,
+.wse-event-hero h1,
+.wse-location-header h1 {
+    margin: 0;
+}
+
+.wse-eyebrow,
+.wse-event-card__date {
+    display: block;
+    margin-bottom: 8px;
+    color: #b43b27;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.wse-events-section {
+    margin-top: 48px;
+}
+
+.wse-event-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 24px;
+}
+
+.wse-events-page .wse-event-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.wse-event-card {
+    overflow: hidden;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 8px;
+    background: #fff;
+}
+
+.wse-events-page .wse-event-card {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+    padding: 18px;
+}
+
+.wse-event-card__image {
+    display: block;
+    aspect-ratio: 16 / 10;
+    background: #f2eee6;
+}
+
+.wse-events-page .wse-event-card__image {
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+}
+
+.wse-event-card__image img,
+.wse-event-hero__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.wse-events-page .wse-event-card__image img {
+    height: 100% !important;
+    object-fit: cover;
+}
+
+.wse-event-card__body {
+    padding: 22px;
+}
+
+.wse-events-page .wse-event-card__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    padding: 0;
+}
+
+.wse-event-card__title {
+    margin: 0 0 10px;
+    font-size: clamp(1.35rem, 2vw, 1.8rem);
+    line-height: 1.15;
+}
+
+.wse-events-page .wse-event-card__title {
+    max-width: 760px;
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+}
+
+.wse-event-card__title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.wse-event-card__venue,
+.wse-event-venue {
+    color: #5d4a3e;
+    font-weight: 600;
+}
+
+.wse-event-card__excerpt {
+    color: #5f554d;
+}
+
+.wse-event-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.wse-events-page .wse-event-card__actions {
+    gap: 20px;
+    margin-top: 22px;
+}
+
+.wse-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid #b43b27;
+    border-radius: 6px;
+    background: #b43b27;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+}
+
+.wse-events-page .wse-button {
+    min-width: 180px;
+    min-height: 56px;
+    padding: 0 26px;
+    font-size: 1.2rem;
+}
+
+.wse-button:hover,
+.wse-button:focus {
+    color: #fff;
+    filter: brightness(0.92);
+}
+
+.wse-button--secondary {
+    background: transparent;
+    color: #b43b27;
+}
+
+.wse-button--secondary:hover,
+.wse-button--secondary:focus {
+    color: #b43b27;
+}
+
+.wse-event-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.wse-event-hero__image {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    border-radius: 8px;
+    background: #f2eee6;
+}
+
+.wse-event-content,
+.wse-venue-details {
+    max-width: 760px;
+}
+
+.wse-venue-details {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.wse-map {
+    overflow: hidden;
+    margin: 24px 0;
+    border-radius: 8px;
+}
+
+.wse-map iframe {
+    display: block;
+    width: 100%;
+    min-height: 360px;
+    border: 0;
+}
+
+.wse-location-header {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+
+.wse-location-logo img {
+    display: block;
+    max-width: 160px;
+    height: auto;
+}
+
+@media (max-width: 760px) {
+    .wse-event-hero,
+    .wse-location-header {
+        display: block;
+    }
+
+    .wse-events-page .wse-event-card {
+        display: block;
+        padding: 14px;
+    }
+
+    .wse-events-page .wse-event-card__image {
+        aspect-ratio: 16 / 10;
+        margin-bottom: 18px;
+    }
+
+    .wse-events-page .wse-event-card__actions,
+    .wse-events-page .wse-button {
+        width: 100%;
+    }
+
+    .wse-event-hero__image,
+    .wse-location-logo {
+        margin-bottom: 22px;
+    }
+}

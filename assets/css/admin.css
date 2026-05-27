@@ -1,0 +1,11 @@
+.wse-venue-image-preview {
+    margin: 10px 0;
+}
+
+.wse-venue-image-preview img {
+    display: block;
+    max-width: 150px;
+    height: auto;
+    border: 1px solid #dcdcde;
+    background: #fff;
+}
