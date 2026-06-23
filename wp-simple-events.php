@@ -495,7 +495,8 @@ final class WP_Simple_Events
             return __('Date TBA', 'wp-simple-events');
         }
 
-        $timestamp = strtotime($datetime);
+        $event_datetime = date_create_immutable_from_format('Y-m-d\TH:i', $datetime, wp_timezone());
+        $timestamp = $event_datetime ? $event_datetime->getTimestamp() : strtotime($datetime);
 
         if (!$timestamp) {
             return $datetime;
