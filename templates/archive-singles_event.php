@@ -69,7 +69,7 @@ $past = new WP_Query([
         <div class="wse-event-grid">
             <?php if ($past->have_posts()) : ?>
                 <?php while ($past->have_posts()) : $past->the_post(); ?>
-                    <?php $events->render_event_card(get_the_ID()); ?>
+                    <?php $events->render_event_card(get_the_ID(), false, false); ?>
                 <?php endwhile; ?>
             <?php else : ?>
                 <p><?php esc_html_e('No past events yet.', 'wp-simple-events'); ?></p>

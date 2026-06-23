@@ -505,7 +505,7 @@ final class WP_Simple_Events
         return wp_date($format ?: get_option('date_format') . ' ' . get_option('time_format'), $timestamp);
     }
 
-    public function render_event_card(int $post_id): void
+    public function render_event_card(int $post_id, bool $show_actions = true, bool $show_links = true): void
     {
         $datetime = $this->get_event_datetime($post_id);
         $venue = $this->get_primary_venue($post_id);
@@ -517,26 +517,46 @@ final class WP_Simple_Events
         }
         ?>
         <article class="wse-event-card">
-            <a class="wse-event-card__image" href="<?php echo esc_url(get_permalink($post_id)); ?>">
-                <?php
-                if (has_post_thumbnail($post_id)) {
-                    echo get_the_post_thumbnail($post_id, 'large');
-                }
-                ?>
-            </a>
+            <?php if ($show_links) : ?>
+                <a class="wse-event-card__image" href="<?php echo esc_url(get_permalink($post_id)); ?>">
+                    <?php
+                    if (has_post_thumbnail($post_id)) {
+                        echo get_the_post_thumbnail($post_id, 'large');
+                    }
+                    ?>
+                </a>
+            <?php else : ?>
+                <div class="wse-event-card__image">
+                    <?php
+                    if (has_post_thumbnail($post_id)) {
+                        echo get_the_post_thumbnail($post_id, 'large');
+                    }
+                    ?>
+                </div>
+            <?php endif; ?>
             <div class="wse-event-card__body">
                 <time class="wse-event-card__date" datetime="<?php echo esc_attr($datetime); ?>"><?php echo esc_html($this->format_event_datetime($datetime)); ?></time>
-                <h2 class="wse-event-card__title"><a href="<?php echo esc_url(get_permalink($post_id)); ?>"><?php echo esc_html(get_the_title($post_id)); ?></a></h2>
+                <h2 class="wse-event-card__title">
+                <?php
+                if ($show_links) {
+                    echo '<a href="' . esc_url(get_permalink($post_id)) . '">' . esc_html(get_the_title($post_id)) . '</a>';
+                } else {
+                    echo esc_html(get_the_title($post_id));
+                }
+                ?>
+                </h2>
                 <?php if ($venue) : ?>
                     <p class="wse-event-card__venue"><?php echo esc_html($venue->name); ?></p>
                 <?php endif; ?>
                 <p class="wse-event-card__excerpt"><?php echo esc_html(wp_trim_words(wp_strip_all_tags($excerpt), 24)); ?></p>
-                <div class="wse-event-card__actions">
-                    <a class="wse-button wse-button--secondary" href="<?php echo esc_url(get_permalink($post_id)); ?>"><?php esc_html_e('View Details', 'wp-simple-events'); ?></a>
-                    <?php if ($ticket_url) : ?>
-                        <a class="wse-button" href="<?php echo esc_url($ticket_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Buy Tickets', 'wp-simple-events'); ?></a>
-                    <?php endif; ?>
-                </div>
+                <?php if ($show_actions) : ?>
+                    <div class="wse-event-card__actions">
+                        <a class="wse-button wse-button--secondary" href="<?php echo esc_url(get_permalink($post_id)); ?>"><?php esc_html_e('View Details', 'wp-simple-events'); ?></a>
+                        <?php if ($ticket_url) : ?>
+                            <a class="wse-button" href="<?php echo esc_url($ticket_url); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Buy Tickets', 'wp-simple-events'); ?></a>
+                        <?php endif; ?>
+                    </div>
+                <?php endif; ?>
             </div>
         </article>
         <?php

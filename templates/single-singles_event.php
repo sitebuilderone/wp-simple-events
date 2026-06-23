@@ -18,6 +18,8 @@ $events = WP_Simple_Events::instance();
         $post_id = get_the_ID();
         $datetime = $events->get_event_datetime($post_id);
         $ticket_url = $events->get_ticket_url($post_id);
+        $is_past_event = $datetime !== '' && $datetime < current_time('Y-m-d\TH:i');
+        $upcoming_events_url = get_post_type_archive_link(WP_Simple_Events::POST_TYPE) ?: home_url('/singles-events/');
         $venue = $events->get_primary_venue($post_id);
         $venue_address = $venue ? get_term_meta($venue->term_id, WP_Simple_Events::VENUE_ADDRESS_META, true) : '';
         $venue_map = $venue ? get_term_meta($venue->term_id, WP_Simple_Events::VENUE_MAP_META, true) : '';
@@ -67,7 +69,7 @@ $events = WP_Simple_Events::instance();
             }
         }
 
-        if ($ticket_url) {
+        if ($ticket_url && !$is_past_event) {
             $schema['offers'] = [
                 '@type' => 'Offer',
                 'url' => $ticket_url,
@@ -94,7 +96,9 @@ $events = WP_Simple_Events::instance();
                             <?php echo $venue_address ? ' · ' . esc_html($venue_address) : ''; ?>
                         </p>
                     <?php endif; ?>
-                    <?php if ($ticket_url) : ?>
+                    <?php if ($is_past_event) : ?>
+                        <a class="wse-button" href="<?php echo esc_url($upcoming_events_url); ?>"><?php esc_html_e('View upcoming events', 'wp-simple-events'); ?></a>
+                    <?php elseif ($ticket_url) : ?>
                         <a class="wse-button" href="<?php echo esc_url($ticket_url); ?>" rel="noopener noreferrer"><?php esc_html_e('Buy Tickets', 'wp-simple-events'); ?></a>
                     <?php endif; ?>
                 </div>
